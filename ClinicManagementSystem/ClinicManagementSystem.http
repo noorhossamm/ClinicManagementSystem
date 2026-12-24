@@ -4,3 +4,9 @@ GET {{ClinicManagementSystem_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+GET {{ClinicManagementSystem_HostAddress}}/Clinics
+Accept:aaplication/json
+
+###
+GET {{ClinicManagementSystem_HostAddress}}/Clinics/4
+Accept:aaplication/json

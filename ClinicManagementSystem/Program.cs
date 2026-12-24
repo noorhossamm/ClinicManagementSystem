@@ -1,6 +1,11 @@
 
 using ClinicManagementSystem.Contexts;
 using ClinicManagementSystem.Extensions;
+using ClinicManagementSystem.Profiles;
+using ClinicManagementSystem.Repositories.Contract;
+using ClinicManagementSystem.Repositories.Implementation;
+using ClinicManagementSystem.Services.Contract;
+using ClinicManagementSystem.Services.Implementation;
 using Microsoft.EntityFrameworkCore;
 
 namespace ClinicManagementSystem
@@ -35,6 +40,19 @@ namespace ClinicManagementSystem
             builder.Services.AddDbContext<ClinicDbContext>(options =>
             {
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+
+            builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+            builder.Services.AddScoped<IDoctorRepository, DoctorRepository>();
+            builder.Services.AddScoped<IClinicService, ClinicService>();
+            builder.Services.AddScoped<IDoctorService, DoctorService>();
+
+
+
+            builder.Services.AddAutoMapper(x =>
+            {
+                x.AddProfile(new MappingProfile());
             });
 
 
